@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chanaka Lakshan | Professional Bartender</title>
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --cyan:   #00eaff;
+  --cyan2:  #00b8cc;
+  --gold:   #ffd166;
+  --dark:   #080c12;
+  --glass:  rgba(0,0,0,0.55);
+  --glass2: rgba(0,234,255,0.07);
+  --radius: 18px;
+  --nav-h:  64px;
+  --transition: 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: #e8f4f8;
+  background: var(--dark);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ===== BACKGROUND ===== */
+.bg-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+}
+.bg-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.55; /* ◀◀ IMAGE OPACITY — වැඩි කරන්න: 0.7 | අඩු කරන්න: 0.3 */
+}
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, rgba(0,10,20,0.60) 0%, rgba(0,30,40,0.50) 100%); /* ◀◀ DARK OVERLAY — වැඩි කරන්න: 0.85 | අඩු කරන්න: 0.35 */
+}
+
+/* ===== NOISE TEXTURE ===== */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* ===== HAMBURGER MENU (mobile) ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1100;
+}
+.hamburger span {
+  display: block;
+  width: 26px; height: 2px;
+  background: var(--cyan);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ===== NAVBAR ===== */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(5,12,20,0.75);
+  border-bottom: 1px solid rgba(0,234,255,0.12);
+  z-index: 1000;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--cyan);
+  letter-spacing: 1px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 50px;
+  transition: var(--transition);
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--dark);
+  background: var(--cyan);
+}
+
+/* Mobile nav drawer */
+.nav-drawer {
+  display: none;
+  position: fixed;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  background: rgba(5,12,20,0.97);
+  border-bottom: 1px solid rgba(0,234,255,0.15);
+  flex-direction: column;
+  padding: 16px 20px 24px;
+  gap: 6px;
+  z-index: 999;
+  animation: slideDown 0.25s ease;
+}
+.nav-drawer.open { display: flex; }
+.nav-drawer a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.75);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,234,255,0.1);
+  transition: var(--transition);
+}
+.nav-drawer a:hover {
+  background: var(--glass2);
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+@keyframes slideDown {
+  from { opacity:0; transform:translateY(-10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--nav-h) + 40px) 24px 60px;
+  position: relative;
+}
+
+.hero-inner { max-width: 680px; }
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  border: 1px solid rgba(0,234,255,0.35);
+  border-radius: 50px;
+  padding: 5px 18px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(0,234,255,0.25);
+  animation: fadeUp 0.8s 0.15s ease both;
+  margin-bottom: 12px;
+}
+
+.hero h1 span { color: var(--cyan); }
+
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 40px;
+  animation: fadeUp 0.8s 0.3s ease both;
+  letter-spacing: 0.5px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.45s ease both;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 50px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--cyan);
+  color: var(--dark);
+}
+.btn-primary:hover {
+  background: var(--cyan2);
+  box-shadow: 0 0 28px rgba(0,234,255,0.5);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cyan);
+  border: 1.5px solid var(--cyan);
+}
+.btn-outline:hover {
+  background: rgba(0,234,255,0.1);
+  box-shadow: 0 0 20px rgba(0,234,255,0.3);
+  transform: translateY(-2px);
+}
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.4;
+  animation: bounce 2s infinite;
+}
+.scroll-hint span { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+.scroll-hint i { font-size: 1.1rem; }
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  padding: 90px 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.72rem;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 36px;
+  line-height: 1.2;
+}
+
+h2 em {
+  font-style: italic;
+  color: var(--cyan);
+}
+
+/* Divider line */
+.divider {
+  width: 48px; height: 2px;
+  background: var(--cyan);
+  margin: 14px 0 36px;
+  border-radius: 2px;
+}
+
+/* ===== PROFILE ===== */
+.profile-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.profile-img-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-img-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, var(--cyan), transparent 60%);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.profile-img {
+  display: block;
+  width: 220px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 2px solid rgba(0,234,255,0.3);
+  position: relative;
+  z-index: 1;
+  transition: var(--transition);
+}
+.profile-img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 40px rgba(0,234,255,0.35);
+}
+
+.profile-text p {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+
+/* ===== EDUCATION & QUALIFICATION ===== */
+.list-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.list-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--glass);
+  border: 1px solid rgba(0,234,255,0.12);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  transition: var(--transition);
+}
+.list-card:hover {
+  border-color: rgba(0,234,255,0.4);
+  background: var(--glass2);
+  transform: translateX(6px);
+}
+
+.list-card-icon {
+  width: 42px; height: 42px;
+  background: rgba(0,234,255,0.1);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--cyan);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.list-card-text { font-size: 0.95rem; color: rgba(255,255,255,0.85); }
+.list-card-text strong { color: #fff; display: block; margin-bottom: 2px; }
+
+/* ===== SKILLS ===== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 48px;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.skill-name { font-size: 0.9rem; color: rgba(255,255,255,0.9); font-weight: 500; }
+
+.skill-pct {
+  font-size: 0.85rem;
+  font-weight: 800;
+  min-width: 36px;
+  text-align: right;
+}
+
+.skill-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Each skill gets its own gradient via CSS custom properties */
+.skill-fill {
+  height: 100%;
+  border-radius: 10px;
+  width: 0%;
+  position: relative;
+  background: var(--bar-gradient);
+  box-shadow: 0 0 12px var(--bar-glow);
+}
+
+/* Repeating shimmer animation */
+.skill-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,0.30) 45%,
+    rgba(255,255,255,0.45) 50%,
+    rgba(255,255,255,0.30) 55%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Colour palettes per skill index */
+.skill-item:nth-child(1) .skill-fill { --bar-gradient: linear-gradient(90deg,#0066ff,#00c8ff); --bar-glow:rgba(0,200,255,0.5); }
+.skill-item:nth-child(1) .skill-pct  { color:#00c8ff; }
+
+.skill-item:nth-child(2) .skill-fill { --bar-gradient: linear-gradient(90deg,#7b2ff7,#d63cff); --bar-glow:rgba(214,60,255,0.5); }
+.skill-item:nth-child(2) .skill-pct  { color:#d63cff; }
+
+.skill-item:nth-child(3) .skill-fill { --bar-gradient: linear-gradient(90deg,#ff6b35,#ffcc02); --bar-glow:rgba(255,180,0,0.5); }
+.skill-item:nth-child(3) .skill-pct  { color:#ffcc02; }
+
+.skill-item:nth-child(4) .skill-fill { --bar-gradient: linear-gradient(90deg,#00b09b,#96fbc4); --bar-glow:rgba(100,240,180,0.5); }
+.skill-item:nth-child(4) .skill-pct  { color:#96fbc4; }
+
+.skill-item:nth-child(5) .skill-fill { --bar-gradient: linear-gradient(90deg,#ff416c,#ff8c00); --bar-glow:rgba(255,100,50,0.5); }
+.skill-item:nth-child(5) .skill-pct  { color:#ff8c00; }
+
+.skill-item:nth-child(6) .skill-fill { --bar-gradient: linear-gradient(90deg,#0052d4,#4364f7,#6fb1fc); --bar-glow:rgba(100,160,255,0.5); }
+.skill-item:nth-child(6) .skill-pct  { color:#6fb1fc; }
+
+.skill-item:nth-child(7) .skill-fill { --bar-gradient: linear-gradient(90deg,#11998e,#38ef7d); --bar-glow:rgba(50,220,120,0.5); }
+.skill-item:nth-child(7) .skill-pct  { color:#38ef7d; }
+
+/* ===== EXPERIENCE ===== */
+.exp-cards { display: flex; flex-direction: column; gap: 24px; }
+
+.exp-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 28px;
+  background: var(--glass);
+  border: 1px solid rgba(0,234,255,0.12);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: var(--transition);
+  align-items: start;
+}
+.exp-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0,234,255,0.35);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+.exp-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 16px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.exp-logo {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(1.15) drop-shadow(0 0 8px rgba(0,234,255,0.2));
+  transition: var(--transition);
+}
+.exp-logo-wrap:hover .exp-logo {
+  filter: brightness(1.3) drop-shadow(0 0 14px rgba(0,234,255,0.45));
+  transform: scale(1.06);
+}
+
+.exp-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--cyan);
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.exp-card ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exp-card ul li {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.72);
+  padding-left: 18px;
+  position: relative;
+  line-height: 1.55;
+}
+
+.exp-card ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+  font-size: 0.8rem;
+}
+
+/* ===== REFERENCES ===== */
+.ref-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ref-card {
+  background: var(--glass);
+  border: 1px solid rgba(0,234,255,0.15);
+  border-radius: var(--radius);
+  padding: 26px;
+  transition: var(--transition);
+}
+.ref-card:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 30px rgba(0,234,255,0.15);
+}
+
+.ref-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.ref-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 8px;
+}
+.ref-line i { color: var(--cyan); margin-top: 3px; flex-shrink: 0; }
+.ref-line a { color: var(--cyan); text-decoration: none; }
+.ref-line a:hover { text-decoration: underline; }
+
+/* ===== GALLERY ===== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid rgba(0,234,255,0.08);
+}
+.gallery-grid img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 24px rgba(0,234,255,0.35);
+  border-color: rgba(0,234,255,0.4);
+  z-index: 2;
+  position: relative;
+}
+
+/* ===== AWARDS ===== */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.awards-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid rgba(0,234,255,0.08);
+}
+.awards-grid img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px rgba(0,234,255,0.35);
+  border-color: var(--cyan);
+}
+
+/* ===== CONTACT ===== */
+.contact-card {
+  background: var(--glass);
+  border: 1px solid rgba(0,234,255,0.18);
+  border-radius: 24px;
+  padding: 44px 36px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+  box-shadow: 0 0 60px rgba(0,234,255,0.06);
+}
+
+.contact-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.75);
+}
+.contact-row i { color: var(--cyan); font-size: 1rem; width: 20px; text-align: center; }
+.contact-row a { color: var(--cyan); text-decoration: none; }
+.contact-row a:hover { text-decoration: underline; }
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: #fff;
+  text-decoration: none;
+  padding: 13px 30px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  margin-top: 8px;
+}
+.btn-whatsapp:hover {
+  background: #128C7E;
+  box-shadow: 0 0 24px rgba(37,211,102,0.4);
+  transform: translateY(-2px);
+}
+.btn-whatsapp img { width: 22px; height: 22px; }
+
+/* ===== LIGHTBOX ===== */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.93);
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  flex-direction: column;
+  padding: 20px;
+}
+.lightbox.active { display: flex; }
+
+.lightbox img {
+  max-width: min(90vw, 900px);
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 12px;
+  animation: zoomIn 0.25s ease;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px; right: 24px;
+  font-size: 1.8rem;
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  line-height: 1;
+  transition: var(--transition);
+}
+.lightbox-close:hover { color: var(--cyan); }
+
+.lightbox-controls {
+  display: flex;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.lightbox-controls button {
+  padding: 10px 24px;
+  border: 1.5px solid var(--cyan);
+  background: transparent;
+  color: var(--cyan);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'DM Sans', sans-serif;
+}
+.lightbox-controls button:hover {
+  background: var(--cyan);
+  color: var(--dark);
+}
+
+/* ===== ANIMATED STATS ===== */
+.stats-section {
+  padding: 70px 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--glass);
+  border: 1px solid rgba(0,234,255,0.13);
+  border-radius: var(--radius);
+  padding: 32px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--stat-glow, rgba(0,234,255,0.04));
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.stat-card:hover::before { opacity: 1; }
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0,234,255,0.35);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+}
+
+.stat-icon {
+  font-size: 2rem;
+  margin-bottom: 14px;
+  display: block;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 8px;
+  background: var(--stat-gradient, linear-gradient(90deg, var(--cyan2), var(--cyan)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.stat-card:nth-child(1) { --stat-gradient: linear-gradient(90deg,#00eaff,#6fb1fc); --stat-glow: rgba(0,234,255,0.06); }
+.stat-card:nth-child(1) .stat-icon { color: #00eaff; }
+.stat-card:nth-child(2) { --stat-gradient: linear-gradient(90deg,#ff416c,#ff8c00); --stat-glow: rgba(255,100,50,0.06); }
+.stat-card:nth-child(2) .stat-icon { color: #ff8c00; }
+.stat-card:nth-child(3) { --stat-gradient: linear-gradient(90deg,#38ef7d,#11998e); --stat-glow: rgba(50,220,120,0.06); }
+.stat-card:nth-child(3) .stat-icon { color: #38ef7d; }
+.stat-card:nth-child(4) { --stat-gradient: linear-gradient(90deg,#d63cff,#7b2ff7); --stat-glow: rgba(180,50,255,0.06); }
+.stat-card:nth-child(4) .stat-icon { color: #d63cff; }
+
+@media(max-width:700px) {
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media(max-width:400px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-card { padding: 22px 12px; }
+}
+
+/* ===== VIDEO SECTION ===== */
+.video-section {
+  padding: 70px 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.video-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.video-tab {
+  padding: 8px 20px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(0,234,255,0.25);
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'DM Sans', sans-serif;
+}
+.video-tab.active,
+.video-tab:hover {
+  background: var(--cyan);
+  color: var(--dark);
+  border-color: var(--cyan);
+}
+
+.video-frame-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 */
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(0,234,255,0.18);
+  box-shadow: 0 0 60px rgba(0,0,0,0.5), 0 0 30px rgba(0,234,255,0.08);
+  background: #000;
+}
+
+.video-frame-wrap video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.video-caption {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+@media (max-width: 600px) {
+  .video-frame-wrap {
+    padding-top: 75%; /* taller on mobile for portrait videos */
+    border-radius: 14px;
+  }
+  .video-tabs { gap: 8px; }
+  .video-tab { padding: 7px 16px; font-size: 0.82rem; }
+}
+
+/* ===== SCROLL TO TOP ===== */
+.scroll-top {
+  position: fixed;
+  bottom: 28px;
+  right: 22px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: var(--dark);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 20px rgba(0,234,255,0.45);
+  transition: var(--transition);
+  z-index: 900;
+  opacity: 0;
+  transform: translateY(16px) scale(0.85);
+  pointer-events: none;
+}
+.scroll-top.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.scroll-top:hover {
+  background: var(--cyan2);
+  box-shadow: 0 6px 28px rgba(0,234,255,0.65);
+  transform: translateY(-3px) scale(1.08);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 28px 20px;
+  border-top: 1px solid rgba(0,234,255,0.08);
+  color: rgba(255,255,255,0.3);
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes zoomIn {
+  from { transform:scale(0.8); opacity:0; }
+  to   { transform:scale(1);   opacity:1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE — TABLET ===== */
+@media (max-width: 820px) {
+  .skills-grid { grid-template-columns: 1fr; gap: 18px 0; }
+  .ref-grid    { grid-template-columns: 1fr; }
+  .awards-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .exp-card {
+    grid-template-columns: 120px 1fr;
+    gap: 20px;
+    padding: 22px;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .profile-img { width: 160px; height: 180px; margin: 0 auto; }
+  .profile-img-wrap { display: flex; justify-content: center; }
+}
+
+/* ===== RESPONSIVE — MOBILE ===== */
+@media (max-width: 600px) {
+  :root { --nav-h: 58px; }
+
+  /* NAVBAR */
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  /* HERO */
+  .hero { padding-top: calc(var(--nav-h) + 30px); }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .btn { width: 100%; max-width: 280px; justify-content: center; }
+
+  /* SECTIONS */
+  .section { padding: 60px 18px; }
+
+  h2 { font-size: 1.6rem; }
+
+  /* PROFILE */
+  .profile-img { width: 140px; height: 155px; }
+
+  /* EXP */
+  .exp-card { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+  .exp-logo-wrap { width: 90px; height: 90px; margin: 0 auto; }
+
+  /* GALLERY */
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+  /* AWARDS */
+  .awards-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+  /* CONTACT */
+  .contact-card { padding: 28px 20px; }
+  .contact-row  { font-size: 0.88rem; }
+}
+
+/* ===== EXTRA SMALL (small phones) ===== */
+@media (max-width: 380px) {
+  .hero h1 { font-size: 2rem; }
+  .nav-logo { font-size: 1rem; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-wrap">
+  <img src="hero1.jpg" alt="">
+</div>
+<div class="bg-overlay"></div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <a class="nav-logo" href="#home">Chanaka Lakshan</a>
+
+  <!-- Desktop links -->
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#profile">Profile</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#videos">Videos</a>
+    <a href="#reference">References</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#awards">Awards</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- Mobile hamburger -->
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer">
+  <a href="#home"       onclick="closeMenu()">Home</a>
+  <a href="#profile"    onclick="closeMenu()">Profile</a>
+  <a href="#education"  onclick="closeMenu()">Education</a>
+  <a href="#skills"     onclick="closeMenu()">Skills</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#videos"     onclick="closeMenu()">Videos</a>
+  <a href="#reference"  onclick="closeMenu()">References</a>
+  <a href="#gallery"    onclick="closeMenu()">Gallery</a>
+  <a href="#awards"     onclick="closeMenu()">Awards</a>
+  <a href="#contact"    onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Professional Portfolio</div>
+    <h1>Chanaka<br><span>Lakshan</span></h1>
+    <p class="hero-sub">Head Bartender &amp; Hospitality Professional · 6+ Years Experience</p>
+    <div class="hero-btns">
+      <a href="Chanaka_Lakshan_CV.pdf" download class="btn btn-primary">
+        <i class="fas fa-download"></i> Download CV
+      </a>
+      <a href="Chanaka_Lakshan_CV.pdf" target="_blank" class="btn btn-outline">
+        <i class="fas fa-eye"></i> View CV
+      </a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ===== ANIMATED STATS ===== -->
+<div class="stats-section reveal">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-icon"><i class="fas fa-wine-glass-alt"></i></span>
+      <div class="stat-num" data-target="6" data-suffix="+">0</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon"><i class="fas fa-hotel"></i></span>
+      <div class="stat-num" data-target="5" data-suffix="+">0</div>
+      <div class="stat-label">Hotels & Venues</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon"><i class="fas fa-trophy"></i></span>
+      <div class="stat-num" data-target="5" data-suffix="+">0</div>
+      <div class="stat-label">Awards Won</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon"><i class="fas fa-cocktail"></i></span>
+      <div class="stat-num" data-target="100" data-suffix="+">0</div>
+      <div class="stat-label">Cocktails Crafted</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROFILE ===== -->
+<section id="profile" class="section reveal">
+  <div class="section-label">About Me</div>
+  <h2>Profile</h2>
+  <div class="divider"></div>
+  <div class="profile-grid">
+    <div class="profile-img-wrap">
+      <img src="profile.jpg" class="profile-img" alt="Chanaka Lakshan">
+    </div>
+    <div class="profile-text">
+      <p>
+        Professional and enthusiastic bartender with over five years of experience and over six years in hospitality. 
+        Silver medal winner in the Chef Grill Competition under the Innovative Beer Category. 
+        Delivers first-class service in high-volume bars with upbeat energy, confidence and poise praised by both employers and guests. 
+        Skilled at multitasking under pressure while maintaining the highest bar and food industry standards, 
+        continuously enhancing the positive reputation of every establishment I represent.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section id="education" class="section reveal">
+  <div class="section-label">Academic Background</div>
+  <h2>Education &amp; Qualifications</h2>
+  <div class="divider"></div>
+  <div class="list-cards">
+    <div class="list-card">
+      <div class="list-card-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="list-card-text">
+        <strong>G.C.E. Advanced Level</strong>
+        Completed 2017
+      </div>
+    </div>
+    <div class="list-card">
+      <div class="list-card-icon"><i class="fas fa-school"></i></div>
+      <div class="list-card-text">
+        <strong>G.C.E. Ordinary Level</strong>
+        Completed 2014
+      </div>
+    </div>
+    <div class="list-card">
+      <div class="list-card-icon"><i class="fas fa-certificate"></i></div>
+      <div class="list-card-text">
+        <strong>Italian Barista Course</strong>
+        Colombo Coffee Company, Sri Lanka &nbsp;·&nbsp; In Progress
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="section reveal">
+  <div class="section-label">Expertise</div>
+  <h2>Skills</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <div class="skill-header">
+        <span class="skill-name">Critical Thinking</span>
+        <span class="skill-pct">75%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header">
+        <span class="skill-name">Inventory Restocking</span>
+        <span class="skill-pct">65%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header">
+        <span class="skill-name">Mixology</span>
+        <span class="skill-pct">60%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="60"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header">
+        <span class="skill-name">Effective Communication</span>
+        <span class="skill-pct">90%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header">
+        <span class="skill-name">Innovative Cocktail Creation</span>
+        <span class="skill-pct">85%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header">
+        <span class="skill-name">Teamwork</span>
+        <span class="skill-pct">95%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header">
+        <span class="skill-name">Guest Services</span>
+        <span class="skill-pct">95%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience" class="section reveal">
+  <div class="section-label">Career Journey</div>
+  <h2>Work Experience</h2>
+  <div class="divider"></div>
+  <div class="exp-cards">
+
+    <div class="exp-card">
+      <div class="exp-logo-wrap">
+        <img src="mezo_logo.jpg" class="exp-logo" alt="Mezo">
+      </div>
+      <div>
+        <div class="exp-title">MEZO (PVT) LTD — Head Bartender</div>
+        <ul>
+          <li>Supervised daily bar operations and ensured smooth workflow</li>
+          <li>Led and trained bartending staff to maintain high service standards</li>
+          <li>Created and developed signature cocktails and drink menus</li>
+          <li>Monitored inventory, stock control, and supplier coordination</li>
+          <li>Ensured compliance with hygiene, safety, and alcohol regulations</li>
+          <li>Delivered exceptional guest service and handled VIP customers</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-logo-wrap">
+        <img src="cinnamon_logo.jpg" class="exp-logo" alt="Cinnamon">
+      </div>
+      <div>
+        <div class="exp-title">Cinnamon Bentota Beach — Bartender</div>
+        <ul>
+          <li>Prepared and served a wide range of alcoholic and non-alcoholic beverages</li>
+          <li>Expertly mixed classic and modern cocktails to standard recipes</li>
+          <li>Maintained high standards of customer service and guest satisfaction</li>
+          <li>Managed bar inventory and ensured stock availability</li>
+          <li>Followed hygiene and safety regulations strictly</li>
+          <li>Worked collaboratively with team members to ensure smooth operations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-logo-wrap">
+        <img src="tacobell_logo.jpg" class="exp-logo" alt="Taco Bell">
+      </div>
+      <div>
+        <div class="exp-title">Taco Bell — Crew Member</div>
+        <ul>
+          <li>Assisted in daily operations to ensure smooth service</li>
+          <li>Maintained high standards of customer satisfaction</li>
+          <li>Maintained cleanliness and hygiene standards in work areas</li>
+          <li>Supported team members during busy hours</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== VIDEOS ===== -->
+<section id="videos" class="video-section reveal">
+  <div class="section-label">In Action</div>
+  <h2>Cocktail Videos</h2>
+  <div class="divider"></div>
+
+  <div class="video-tabs">
+    <button class="video-tab active" onclick="switchVideo(this,'bartending_1.mp4')">🥃 Bartending Skills</button>
+    <button class="video-tab" onclick="switchVideo(this,'cocktail_making_1.mp4')">🍹 Cocktail Making</button>
+  </div>
+
+  <div class="video-frame-wrap" id="videoWrap">
+    <video
+      id="videoPlayer"
+      src="bartending_1.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      controls
+      preload="auto">
+    </video>
+  </div>
+  <p class="video-caption"><i class="fas fa-film"></i> &nbsp;Tab එකක් click කරලා video change කරන්න &nbsp;·&nbsp; Mobile හා Desktop දෙකෙහිම හොඳින් play වෙනවා</p>
+</section>
+
+<!-- ===== REFERENCES ===== -->
+<section id="reference" class="section reveal">
+  <div class="section-label">Professional Network</div>
+  <h2>References</h2>
+  <div class="divider"></div>
+  <div class="ref-grid">
+
+    <div class="ref-card">
+      <div class="ref-name">Maleeka Gamage</div>
+      <div class="ref-line"><i class="fas fa-briefcase"></i> Food &amp; Beverage Manager — The Blue Water Hotel &amp; Spa</div>
+      <div class="ref-line"><i class="fas fa-globe"></i> Sri Lanka</div>
+      <div class="ref-line"><i class="fas fa-phone"></i> <a href="tel:+94713865428">+94 71 386 5428</a></div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-name">Halud Ranasinghe</div>
+      <div class="ref-line"><i class="fas fa-briefcase"></i> General Manager — Braira Hotels &amp; Resorts</div>
+      <div class="ref-line"><i class="fas fa-globe"></i> Saudi Arabia</div>
+      <div class="ref-line"><i class="fas fa-phone"></i> <a href="tel:+94776803625">+94 77 680 3625</a></div>
+      <div class="ref-line"><i class="fas fa-envelope"></i> <a href="mailto:ranasinghehalud@gmail.com">ranasinghehalud@gmail.com</a></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery" class="section reveal">
+  <div class="section-label">Visual Story</div>
+  <h2>Gallery</h2>
+  <div class="divider"></div>
+  <div class="gallery-grid">
+    <img src="image1.jpg" onclick="openLightbox(this)" alt="Gallery 1">
+    <img src="image2.jpg" onclick="openLightbox(this)" alt="Gallery 2">
+    <img src="image3.jpg" onclick="openLightbox(this)" alt="Gallery 3">
+    <img src="image4.jpg" onclick="openLightbox(this)" alt="Gallery 4">
+    <img src="image5.jpg" onclick="openLightbox(this)" alt="Gallery 5">
+    <img src="image6.jpg" onclick="openLightbox(this)" alt="Gallery 6">
+  </div>
+</section>
+
+<!-- ===== AWARDS ===== -->
+<section id="awards" class="section reveal">
+  <div class="section-label">Achievements</div>
+  <h2>Awards &amp; Recognition</h2>
+  <div class="divider"></div>
+  <div class="awards-grid">
+    <img src="award1.jpg" onclick="openLightbox(this)" alt="Award 1">
+    <img src="award2.jpg" onclick="openLightbox(this)" alt="Award 2">
+    <img src="award3.jpg" onclick="openLightbox(this)" alt="Award 3">
+    <img src="award4.jpg" onclick="openLightbox(this)" alt="Award 4">
+    <img src="award5.jpg" onclick="openLightbox(this)" alt="Award 5">
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="section reveal">
+  <div class="section-label">Get In Touch</div>
+  <h2>Contact</h2>
+  <div class="divider"></div>
+  <div class="contact-card">
+    <div class="contact-rows">
+      <div class="contact-row">
+        <i class="fas fa-phone"></i>
+        <a href="tel:+94752125724">+94 75 212 5724</a>
+      </div>
+      <div class="contact-row">
+        <i class="fas fa-envelope"></i>
+        <a href="mailto:chanakalakshan544@gmail.com">chanakalakshan544@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <i class="fas fa-map-marker-alt"></i>
+        Kandy, Sri Lanka
+      </div>
+    </div>
+    <a href="https://wa.me/94752125724" target="_blank" class="btn-whatsapp">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+      Chat on WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 Chanaka Lakshan · Professional Bartender · Kandy, Sri Lanka</p>
+</footer>
+
+<!-- ===== SCROLL TO TOP ===== -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" onclick="closeLightbox()">&#10005;</span>
+  <img id="lightImg" src="" alt="Preview">
+  <div class="lightbox-controls">
+    <button onclick="prevImg()"><i class="fas fa-chevron-left"></i> Prev</button>
+    <button onclick="nextImg()">Next <i class="fas fa-chevron-right"></i></button>
+  </div>
+</div>
+
+<script>
+/* ===== MOBILE MENU ===== */
+function toggleMenu(){
+  const h = document.getElementById('hamburger');
+  const d = document.getElementById('navDrawer');
+  h.classList.toggle('open');
+  d.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('navDrawer').classList.remove('open');
+}
+
+/* ===== LIGHTBOX ===== */
+const allImgs = [...document.querySelectorAll('.gallery-grid img, .awards-grid img')];
+let currentIdx = 0;
+
+function openLightbox(img){
+  currentIdx = allImgs.indexOf(img);
+  document.getElementById('lightImg').src = img.src;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function nextImg(){
+  currentIdx = (currentIdx + 1) % allImgs.length;
+  document.getElementById('lightImg').src = allImgs[currentIdx].src;
+}
+function prevImg(){
+  currentIdx = (currentIdx - 1 + allImgs.length) % allImgs.length;
+  document.getElementById('lightImg').src = allImgs[currentIdx].src;
+}
+
+// Close on background click
+document.getElementById('lightbox').addEventListener('click', function(e){
+  if(e.target === this) closeLightbox();
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e){
+  if(!document.getElementById('lightbox').classList.contains('active')) return;
+  if(e.key === 'ArrowRight') nextImg();
+  if(e.key === 'ArrowLeft')  prevImg();
+  if(e.key === 'Escape')     closeLightbox();
+});
+
+/* ===== SCROLL REVEAL ===== */
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => observer.observe(r));
+
+/* ===== SKILL BAR — REPEATING ANIMATE + COUNTER ===== */
+function animateSkills() {
+  document.querySelectorAll('.skill-fill').forEach(bar => {
+    const target = parseInt(bar.dataset.width);
+    const pctEl  = bar.closest('.skill-item').querySelector('.skill-pct');
+
+    // Reset
+    bar.style.transition = 'none';
+    bar.style.width = '0%';
+    if(pctEl) pctEl.textContent = '0%';
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        // Animate bar width
+        bar.style.transition = 'width 1.6s cubic-bezier(.4,0,.2,1)';
+        bar.style.width = target + '%';
+
+        // Count up percentage number
+        if(pctEl) {
+          let start = null;
+          const duration = 1600;
+          function step(ts) {
+            if(!start) start = ts;
+            const progress = Math.min((ts - start) / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 3);
+            pctEl.textContent = Math.round(ease * target) + '%';
+            if(progress < 1) requestAnimationFrame(step);
+            else pctEl.textContent = target + '%';
+          }
+          requestAnimationFrame(step);
+        }
+      });
+    });
+  });
+}
+
+// Trigger on scroll into view, then repeat every 4s
+const skillGrid = document.querySelector('.skills-grid');
+if(skillGrid) {
+  let intervalId = null;
+
+  const skillObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        animateSkills();
+        if(!intervalId) {
+          intervalId = setInterval(animateSkills, 4000);
+        }
+      } else {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+    });
+  }, { threshold: 0.3 });
+
+  skillObs.observe(skillGrid);
+}
+
+/* ===== ANIMATED STATS COUNTER ===== */
+function animateStat(el) {
+  const target   = parseInt(el.dataset.target);
+  const suffix   = el.dataset.suffix || '';
+  const duration = 1800;
+  let start = null;
+  function step(ts) {
+    if(!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(ease * target) + suffix;
+    if(progress < 1) requestAnimationFrame(step);
+    else el.textContent = target + suffix;
+  }
+  requestAnimationFrame(step);
+}
+
+const statsObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.querySelectorAll('.stat-num').forEach(animateStat);
+      statsObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.4 });
+
+const statsGrid = document.querySelector('.stats-grid');
+if(statsGrid) statsObs.observe(statsGrid);
+
+/* ===== VIDEO TAB SWITCHER ===== */
+function switchVideo(btn, src) {
+  document.querySelectorAll('.video-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const player = document.getElementById('videoPlayer');
+  if(player) {
+    player.src = src;
+    player.load();
+    player.play().catch(function() {
+      // autoplay blocked on some browsers — user can press play manually
+    });
+  }
+}
+
+/* ===== SCROLL TO TOP ===== */
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 400) scrollTopBtn.classList.add('show');
+  else scrollTopBtn.classList.remove('show');
+}, { passive: true });
+
+/* ===== ACTIVE NAV HIGHLIGHT ===== */
+const sections = document.querySelectorAll('section[id]');
+const navAs    = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(pageYOffset >= s.offsetTop - 90) current = s.id;
+  });
+  navAs.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+</script>
+
+</body>
+</html>
